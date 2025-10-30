@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Code Editor Dark Theme */
+    --background: 220 20% 12%;
+    --foreground: 210 20% 98%;
+
+    --card: 220 18% 15%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 220 20% 14%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 189 94% 43%;
+    --primary-foreground: 220 20% 12%;
+
+    --secondary: 220 18% 20%;
+    --secondary-foreground: 210 20% 98%;
+
+    --muted: 220 15% 25%;
+    --muted-foreground: 210 15% 65%;
+
+    --accent: 189 94% 43%;
+    --accent-foreground: 220 20% 12%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 220 15% 22%;
+    --input: 220 15% 20%;
+    --ring: 189 94% 43%;
+
+    --radius: 0.5rem;
+
+    /* Editor specific colors */
+    --editor-panel: 220 18% 16%;
+    --editor-active: 220 18% 18%;
+    --code-line: 220 15% 25%;
+    --preview-bg: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  /* Code Editor Styles */
+  .code-editor {
+    font-family: 'Fira Code', 'Monaco', 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* Custom scrollbar for code areas */
+  .code-panel::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  .code-panel::-webkit-scrollbar-track {
+    background: hsl(var(--editor-panel));
+  }
+
+  .code-panel::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 5px;
+  }
+
+  .code-panel::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary));
+  }
+}
